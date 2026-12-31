@@ -1,0 +1,126 @@
+
+{% extends 'tracker/base.html' %}
+
+{% block title %}Products | WarrantyWise{% endblock %}
+{% block heading %}My Products{% endblock %}
+
+{% block content %}
+
+<div class="page-intro">
+    <div>
+        <h1>Product Inventory</h1>
+        <p>Manage all your registered products and warranties.</p>
+    </div>
+</div>
+
+<form method="GET" class="search-form">
+    <input
+        type="text"
+        name="search"
+        placeholder="Search product, brand or serial number..."
+        value="{{ query }}"
+    >
+
+    <button type="submit" class="btn btn-primary">
+        Search
+    </button>
+
+    {% if query %}
+        <a href="{% url 'asset_list' %}" class="btn btn-secondary">
+            Clear
+        </a>
+    {% endif %}
+</form>
+
+<div class="panel">
+
+    <div class="panel-header">
+        <div>
+            <h3>Registered Products</h3>
+            <p>{{ assets.count }} products found</p>
+        </div>
+
+        <a href="{% url 'asset_create' %}" class="btn btn-primary">
+            + Add Product
+        </a>
+    </div>
+
+    <div class="table-wrapper">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Product</th>
+                    <th>Brand</th>
+                    <th>Category</th>
+                    <th>Purchase Date</th>
+                    <th>Warranty Expiry</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for asset in assets %}
+
+                <tr>
+
+                    <td>
+                        <strong>{{ asset.name }}</strong>
+                        <small>{{ asset.serial_number }}</small>
+                    </td>
+
+                    <td>{{ asset.brand }}</td>
+
+                    <td>{{ asset.category }}</td>
+
+                    <td>{{ asset.purchase_date|date:"d M Y" }}</td>
+
+                    <td>{{ asset.warranty_end_date|date:"d M Y" }}</td>
+
+                    <td>
+                        <span class="status
+                            {% if asset.warranty_status == 'Active' %}
+                                status-active
+                            {% elif asset.warranty_status == 'Expired' %}
+                                status-expired
+                            {% else %}
+                                status-warning
+                            {% endif %}
+                        ">
+                            {{ asset.warranty_status }}
+                        </span>
+                    </td>
+
+                    <td>
+                        <a
+                            href="{% url 'asset_detail' asset.pk %}"
+                            class="action-link"
+                        >
+                            View
+                        </a>
+                    </td>
+
+                </tr>
+
+                {% empty %}
+
+                <tr>
+                    <td colspan="7" class="empty-state">
+                        No products found.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

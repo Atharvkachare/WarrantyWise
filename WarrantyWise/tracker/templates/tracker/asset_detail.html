@@ -1,0 +1,132 @@
+
+{% extends 'tracker/base.html' %}
+
+{% block title %}{{ asset.name }} | WarrantyWise{% endblock %}
+{% block heading %}Product Details{% endblock %}
+
+{% block content %}
+
+<div class="page-intro">
+    <div>
+        <h1>{{ asset.name }}</h1>
+        <p>{{ asset.brand }} | {{ asset.category }}</p>
+    </div>
+
+    <div class="button-group">
+        <a href="{% url 'asset_update' asset.pk %}" class="btn btn-secondary">
+            Edit Product
+        </a>
+
+        <a href="{% url 'asset_delete' asset.pk %}" class="btn btn-danger">
+            Delete
+        </a>
+    </div>
+</div>
+
+<div class="content-grid">
+
+    <div class="panel">
+
+        <h3>Product Information</h3>
+
+        <div class="details-list">
+
+            <div>
+                <span>Product Name</span>
+                <strong>{{ asset.name }}</strong>
+            </div>
+
+            <div>
+                <span>Brand</span>
+                <strong>{{ asset.brand }}</strong>
+            </div>
+
+            <div>
+                <span>Model Number</span>
+                <strong>{{ asset.model_number|default:"Not provided" }}</strong>
+            </div>
+
+            <div>
+                <span>Serial Number</span>
+                <strong>{{ asset.serial_number }}</strong>
+            </div>
+
+            <div>
+                <span>Purchase Date</span>
+                <strong>{{ asset.purchase_date|date:"d M Y" }}</strong>
+            </div>
+
+            <div>
+                <span>Purchase Price</span>
+                <strong>₹{{ asset.purchase_price }}</strong>
+            </div>
+
+            <div>
+                <span>Warranty Expiry</span>
+                <strong>{{ asset.warranty_end_date|date:"d M Y" }}</strong>
+            </div>
+
+            <div>
+                <span>Warranty Status</span>
+                <strong>{{ asset.warranty_status }}</strong>
+            </div>
+
+        </div>
+
+        {% if asset.notes %}
+            <div class="notes-box">
+                <h4>Additional Notes</h4>
+                <p>{{ asset.notes }}</p>
+            </div>
+        {% endif %}
+
+    </div>
+
+    <div class="panel">
+
+        <div class="panel-header">
+            <div>
+                <h3>Service History</h3>
+                <p>Previous maintenance and repairs</p>
+            </div>
+        </div>
+
+        <a
+            href="{% url 'service_create' asset.pk %}"
+            class="btn btn-primary full-width"
+        >
+            + Add Service Record
+        </a>
+
+        {% for record in service_records %}
+
+            <div class="service-item">
+
+                <div>
+                    <strong>{{ record.service_provider }}</strong>
+                    <small>{{ record.service_date|date:"d M Y" }}</small>
+                </div>
+
+                <p>{{ record.description }}</p>
+
+                <strong>₹{{ record.service_cost }}</strong>
+
+            </div>
+
+        {% empty %}
+
+            <div class="empty-state">
+                No service history available.
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+<a href="{% url 'asset_list' %}" class="text-link">
+    ← Back to Products
+</a>
+
+{% endblock %}

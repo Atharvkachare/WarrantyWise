@@ -1,0 +1,165 @@
+
+{% extends 'tracker/base.html' %}
+
+{% block title %}Dashboard | WarrantyWise{% endblock %}
+{% block heading %}Dashboard{% endblock %}
+
+{% block content %}
+
+<div class="welcome-section">
+    <div>
+        <h1>Welcome to WarrantyWise 👋</h1>
+        <p>Here's an overview of your registered products.</p>
+    </div>
+
+    <a href="{% url 'asset_create' %}" class="btn btn-primary">
+        + Register Product
+    </a>
+</div>
+
+<div class="stats-grid">
+
+    <div class="stat-card">
+        <div class="stat-top">
+            <span>Total Products</span>
+            <span class="stat-icon blue">▤</span>
+        </div>
+        <h2>{{ total_assets }}</h2>
+        <p>Registered products</p>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-top">
+            <span>Active Warranties</span>
+            <span class="stat-icon green">✓</span>
+        </div>
+        <h2>{{ active_warranties }}</h2>
+        <p>More than 30 days remaining</p>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-top">
+            <span>Expiring Soon</span>
+            <span class="stat-icon orange">◷</span>
+        </div>
+        <h2>{{ expiring_soon }}</h2>
+        <p>Within the next 30 days</p>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-top">
+            <span>Expired Warranties</span>
+            <span class="stat-icon red">!</span>
+        </div>
+        <h2>{{ expired_warranties }}</h2>
+        <p>Require attention</p>
+    </div>
+
+</div>
+
+<div class="content-grid">
+
+    <div class="panel">
+        <div class="panel-header">
+            <div>
+                <h3>Recently Registered Products</h3>
+                <p>Your latest registered products</p>
+            </div>
+
+            <a href="{% url 'asset_list' %}" class="text-link">
+                View All →
+            </a>
+        </div>
+
+        {% if recent_assets %}
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Product</th>
+                        <th>Brand</th>
+                        <th>Warranty</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for asset in recent_assets %}
+                    <tr>
+                        <td>
+                            <a href="{% url 'asset_detail' asset.pk %}">
+                                {{ asset.name }}
+                            </a>
+                        </td>
+
+                        <td>{{ asset.brand }}</td>
+
+                        <td>
+                            <span class="status
+                                {% if asset.warranty_status == 'Active' %}
+                                    status-active
+                                {% elif asset.warranty_status == 'Expired' %}
+                                    status-expired
+                                {% else %}
+                                    status-warning
+                                {% endif %}
+                            ">
+                                {{ asset.warranty_status }}
+                            </span>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+
+            </table>
+        </div>
+
+        {% else %}
+            <div class="empty-state">
+                <p>No products registered yet.</p>
+                <a href="{% url 'asset_create' %}">Register your first product</a>
+            </div>
+        {% endif %}
+
+    </div>
+
+    <div class="panel">
+
+        <div class="panel-header">
+            <div>
+                <h3>Warranty Alerts</h3>
+                <p>Products expiring soon</p>
+            </div>
+        </div>
+
+        {% for asset in expiring_assets %}
+
+            <div class="alert-item">
+                <div>
+                    <strong>{{ asset.name }}</strong>
+                    <small>{{ asset.brand }}</small>
+                </div>
+
+                <span class="status status-warning">
+                    {{ asset.warranty_end_date|date:"d M Y" }}
+                </span>
+            </div>
+
+        {% empty %}
+
+            <div class="empty-state">
+                <p>No upcoming warranty expirations.</p>
+            </div>
+
+        {% endfor %}
+
+        <div class="expense-box">
+            <span>Total Service Expenditure</span>
+            <h2>₹{{ total_service_cost|floatformat:2 }}</h2>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

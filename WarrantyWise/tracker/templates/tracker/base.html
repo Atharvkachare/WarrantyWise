@@ -1,0 +1,71 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}WarrantyWise{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'tracker/style.css' %}">
+</head>
+<body>
+
+<div class="app-layout">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <span class="brand-icon">W</span>
+            <span>WarrantyWise</span>
+        </div>
+
+        <p class="menu-label">MAIN MENU</p>
+
+        <nav>
+            <a href="{% url 'dashboard' %}" class="nav-link">
+                <span>▦</span> Dashboard
+            </a>
+
+            <a href="{% url 'asset_list' %}" class="nav-link">
+                <span>▤</span> My Products
+            </a>
+
+            <a href="/api/" class="nav-link">
+                <span>⌘</span> REST API
+            </a>
+
+            <a href="/admin/" class="nav-link">
+                <span>⚙</span> Administration
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <p>WarrantyWise</p>
+            <small>Product Care Management</small>
+            <small>Version 1.0.0</small>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h2>{% block heading %}Dashboard{% endblock %}</h2>
+                <p>Manage your products and warranties.</p>
+            </div>
+
+            <a href="{% url 'asset_create' %}" class="btn btn-primary">
+                + Add Product
+            </a>
+        </header>
+
+        <section class="page-content">
+            {% block content %}
+            {% endblock %}
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>
